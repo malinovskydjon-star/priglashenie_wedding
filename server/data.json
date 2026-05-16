@@ -1,0 +1,52 @@
+{
+  "settings": {
+    "groomName": "Иван Иванов",
+    "groomBio": "Иван родился и вырос в Нижнем Тагиле. Он работает инженером и увлекается фотографией.",
+    "brideName": "Анна Петрова",
+    "brideBio": "Анна - талантливая дизайнер интерьеров. Она обожает искусство и цветы.",
+    "weddingDate": "2024-06-15",
+    "weddingTime": "14:00",
+    "weddingLocation": "Нижний Тагил, ул. Ленина 5",
+    "weddingDescription": "Дорогие друзья! Приглашаем вас разделить с нами этот особенный день!",
+    "backgroundColor": "#f8f1e8",
+    "backgroundImage": "",
+    "notificationEmail": "",
+    "smtpHost": "smtp.gmail.com",
+    "smtpPort": "587",
+    "smtpUser": "",
+    "smtpPassword": ""
+  },
+  "photos": [
+    {
+      "filename": "1778930172826-736008389.png",
+      "originalName": "Mallbery - Listen.png",
+      "path": "/uploads/photos/1778930172826-736008389.png",
+      "description": "",
+      "id": 1778930172843,
+      "createdAt": "2026-05-16T11:16:12.843Z"
+    },
+    {
+      "filename": "1778930170277-761711565.png",
+      "originalName": "Mallbery - Listen.png",
+      "path": "/uploads/photos/1778930170277-761711565.png",
+      "description": "",
+      "id": 1778930170293,
+      "createdAt": "2026-05-16T11:16:10.293Z"
+    }
+  ],
+  "videos": [
+    {
+      "filename": "1778930204787-153520864.MOV",
+      "originalName": "IMG_9813.MOV",
+      "path": "/uploads/videos/1778930204787-153520864.MOV",
+      "description": "",
+      "id": 1778930204829,
+      "createdAt": "2026-05-16T11:16:44.829Z"
+    }
+  ],
+  "guests": [],
+  "admin": {
+    "username": "admin",
+    "password": "$2a$10$GnJF89VIZ2xha8mZJXycHeYd95ZjzARhXn.MjN5/bwxaQ2eAyjbA."
+  }
+}

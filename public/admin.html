@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Админ-панель</title><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}:root{--primary:#d4a574;--secondary:#9c6644;--success:#28a745;--danger:#dc3545;--text:#333;--bg:#f5f5f5;--white:#fff}
+body{font-family:Montserrat,sans-serif;background:var(--bg);color:var(--text)}.form-group{margin-bottom:20px}.form-group label{display:block;margin-bottom:8px;font-weight:500}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:8px;font-size:1rem;font-family:inherit}
+.form-group textarea{min-height:100px;resize:vertical}.btn{background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--white);border:none;padding:15px 30px;border-radius:8px;cursor:pointer;font-size:1rem;font-weight:500;transition:all .3s;width:100%}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(212,165,116,.4)}.btn-secondary{background:#6c757d}.btn-danger{background:var(--danger)}.btn-small{padding:8px 15px;font-size:.9rem;width:auto}
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),var(--secondary))}
+.auth-form{background:var(--white);padding:50px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.2);width:100%;max-width:400px}.auth-form h1{text-align:center;margin-bottom:30px;color:var(--secondary)}
+.auth-link{text-align:center;margin-top:20px;color:#666;font-size:.9rem;cursor:pointer}.auth-link span{color:var(--secondary);text-decoration:underline}
+.email-hint{background:#f8f1e8;padding:15px;border-radius:8px;margin-bottom:20px;text-align:center;font-size:.9rem}.email-hint strong{color:var(--secondary)}
+.admin-panel{display:none;min-height:100vh}.admin-panel.active{display:block}.admin-header{background:var(--white);padding:20px 40px;box-shadow:0 2px 10px rgba(0,0,0,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.admin-header h1{color:var(--secondary)}.admin-nav{display:flex;gap:10px;flex-wrap:wrap}.admin-nav button{background:transparent;border:2px solid var(--primary);padding:10px 20px;border-radius:8px;cursor:pointer;font-family:inherit;transition:all .3s}
+.admin-nav button.active{background:var(--primary);color:var(--white)}.admin-content{padding:40px 40px 120px 40px;max-width:1200px;margin:0 auto}
+.tab-content{display:none}.tab-content.active{display:block}.card{background:var(--white);padding:30px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.05);margin-bottom:30px}
+.card h2{color:var(--secondary);margin-bottom:20px;font-size:1.8rem}.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.gallery-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:20px}
+.gallery-item{position:relative;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1)}.gallery-item img,.gallery-item video{width:100%;height:200px;object-fit:cover;display:block}
+.gallery-item .delete-btn{position:absolute;top:10px;right:10px;background:var(--danger);color:var(--white);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1.2rem}
+.upload-area{border:3px dashed #e0e0e0;border-radius:10px;padding:40px;text-align:center;cursor:pointer;transition:all .3s}.upload-area:hover{border-color:var(--primary);background:rgba(212,165,116,.05)}
+.guests-table{width:100%;border-collapse:collapse}.guests-table th,.guests-table td{padding:15px;text-align:left;border-bottom:1px solid #e0e0e0}
+.guests-table th{background:var(--bg);font-weight:600}.status-badge{padding:5px 12px;border-radius:20px;font-size:.85rem;font-weight:500}
+.status-yes{background:#d4edda;color:#155724}.status-no{background:#f8d7da;color:#721c24}.alert{padding:15px;border-radius:8px;margin-bottom:20px}
+.alert-success{background:#d4edda;color:#155724}.alert-error{background:#f8d7da;color:#721c24}.message{text-align:center;padding:20px;color:#999}
+.invitation-preview{margin-top:15px;max-width:300px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.1)}.invitation-preview img{width:100%;border-radius:8px;display:block}
+.save-bar{position:fixed;bottom:0;left:0;right:0;background:var(--white);padding:15px 40px;box-shadow:0 -4px 20px rgba(0,0,0,.1);z-index:100;text-align:center;display:none}
+.save-bar.active{display:block}.save-bar-content{max-width:1200px;margin:0 auto}.pin-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);backdrop-filter:blur(5px);z-index:200;display:none;align-items:center;justify-content:center}
+.pin-overlay.active{display:flex}.pin-form{background:var(--white);padding:40px;border-radius:15px;max-width:400px;width:90%;text-align:center}.pin-form h2{color:var(--secondary);margin-bottom:20px}
+.pin-inputs{display:flex;gap:10px;justify-content:center;margin:20px 0}.pin-inputs input{width:50px;height:60px;font-size:1.5rem;text-align:center;border:2px solid #e0e0e0;border-radius:8px}
+.pin-inputs input:focus{outline:none;border-color:var(--primary)}.guest-comment{color:#666;font-size:.9rem;margin-top:5px;font-style:italic}
+.video-embed-container{width:100%;position:relative;padding-bottom:56.25%;height:0}.video-embed-container iframe{position:absolute;top:0;left:0;width:100%;height:100%}</style></head><body>
+<div class="auth-page" id="authPage">
+<div class="auth-form" id="loginFormContainer">
+<h1>Вход в админку</h1>
+<form id="loginForm" onsubmit="login(event)">
+<div class="form-group"><label>Имя пользователя</label><input type="text" id="username" required></div>
+<div class="form-group"><label>Пароль</label><input type="password" id="password" required></div>
+<button type="submit" class="btn">Войти</button>
+</form>
+<div class="auth-link" onclick="showForgotForm()">Забыли пароль? <span>Восстановить доступ</span></div>
+</div>
+<div class="auth-form" id="forgotFormContainer" style="display:none">
+<h1>Восстановление пароля</h1>
+<div id="forgotMessage"></div>
+<form id="forgotForm" onsubmit="forgotPassword(event)">
+<div class="email-hint" id="emailHint">Email: <strong id="maskedEmail">***@***</strong></div>
+<div class="form-group"><label>Введите полный email</label><input type="email" id="forgotEmail" required></div>
+<button type="submit" class="btn">Восстановить доступ</button>
+</form>
+<div class="auth-link" onclick="showLoginForm()"><span>Вернуться к входу</span></div>
+</div>
+<div class="auth-form" id="resetFormContainer" style="display:none">
+<h1>Новый пароль</h1>
+<div id="resetMessage"></div>
+<form id="resetForm" onsubmit="resetPassword(event)">
+<div class="form-group"><label>Новый пароль</label><input type="password" id="resetNewPassword" required minlength="6"></div>
+<div class="form-group"><label>Подтвердите пароль</label><input type="password" id="resetConfirmPassword" required minlength="6"></div>
+<button type="submit" class="btn">Сохранить пароль</button>
+</form>
+</div>
+</div>
+<div class="admin-panel" id="adminPanel">
+<div class="admin-header">
+<h1>Админ-панель</h1>
+<div class="admin-nav">
+<button onclick="showTab('guests')" class="active" id="tab-guests">Гости</button>
+<button onclick="requestPin('photos')" id="tab-photos">Фото</button>
+<button onclick="requestPin('videos')" id="tab-videos">Видео</button>
+<button onclick="requestPin('settings')" id="tab-settings-btn">Настройки</button>
+<button onclick="requestPin('security')" id="tab-security-btn">Безопасность</button>
+<button onclick="logout()" class="btn-secondary btn-small">Выход</button>
+</div>
+</div>
+<div class="admin-content">
+<div class="tab-content active" id="tab-content-guests">
+<div class="card"><h2>Список гостей</h2>
+<div style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<div><span style="color:var(--success);font-weight:600">Придут: <span id="guestCountYes">0</span></span><span style="margin:0 15px;color:#ccc">|</span><span style="color:#999;font-weight:600">Не придут: <span id="guestCountNo">0</span></span></div>
+<button onclick="clearGuests()" class="btn btn-danger btn-small">Очистить список</button>
+</div>
+<div style="overflow-x:auto">
+<table class="guests-table"><thead><tr><th>Имя</th><th>Фамилия</th><th>Статус</th><th>Комментарий</th><th>Дата</th></tr></thead>
+<tbody id="guestsTable"><tr><td colspan="5" class="message">Загрузка...</td></tr></tbody>
+</table></div></div></div>
+<div class="tab-content" id="tab-content-photos">
+<div class="card"><h2>Загрузить фото</h2><div id="photoMessage"></div>
+<form id="photoUploadForm" onsubmit="uploadPhotos(event)">
+<div class="form-group"><label>Описание</label><input type="text" id="photoDescription"></div>
+<div class="upload-area" onclick="document.getElementById('photoFile').click()">
+<p>Нажмите для выбора фото</p><p style="font-size:.9rem;color:#999">Можно выбрать сразу несколько</p>
+<input type="file" id="photoFile" accept="image/*" multiple required style="display:none" onchange="showPhotoFileNames(this)">
+<div id="photoFileNames" style="margin-top:10px;color:var(--primary);font-weight:500"></div></div>
+<button type="submit" class="btn" style="margin-top:20px">Загрузить</button></form>
+<h3 style="margin:30px 0 15px">Ваши фото</h3>
+<div class="gallery-preview" id="photoGallery"><div class="message">Загрузка...</div></div></div></div>
+<div class="tab-content" id="tab-content-videos">
+<div class="card"><h2>Загрузить видео файлом</h2><div id="videoFileMessage"></div>
+<form id="videoUploadForm" onsubmit="uploadVideo(event)">
+<div class="form-group"><label>Описание</label><input type="text" id="videoDescription"></div>
+<div class="upload-area" onclick="document.getElementById('videoFile').click()">
+<p>Нажмите для выбора видео</p>
+<input type="file" id="videoFile" accept="video/*" required style="display:none" onchange="document.getElementById('videoFileName').textContent=this.files[0]?.name">
+<p id="videoFileName" style="margin-top:10px;color:var(--primary)"></p></div>
+<button type="submit" class="btn" style="margin-top:20px">Загрузить</button></form></div>
+<div class="card"><h2>Вставить видео кодом</h2><div id="videoEmbedMessage"></div>
+<form id="videoEmbedForm" onsubmit="addEmbedVideo(event)">
+<div class="form-group"><label>Код для вставки (iframe)</label><textarea id="embedCode" rows="4" placeholder="<iframe src=...></iframe>" required></textarea></div>
+<div class="form-group"><label>Описание</label><input type="text" id="embedDescription"></div>
+<button type="submit" class="btn">Добавить видео</button></form>
+<h3 style="margin:30px 0 15px">Ваши видео</h3>
+<div class="gallery-preview" id="videoGallery"><div class="message">Загрузка...</div></div></div></div>
+<div class="tab-content" id="tab-content-settings">
+<div class="card"><h2>Настройки сайта</h2><div id="settingsMessage"></div>
+<form id="settingsForm" onsubmit="saveSettings(event)">
+<h3 style="margin:20px 0 15px">Информация о молодоженах</h3>
+<div class="settings-grid">
+<div class="form-group"><label>Имя жениха</label><input type="text" name="groomName" id="groomName"></div>
+<div class="form-group"><label>Имя невесты</label><input type="text" name="brideName" id="brideName"></div>
+<div class="form-group" style="grid-column:1/-1"><label>История жениха</label><textarea name="groomBio" id="groomBio"></textarea></div>
+<div class="form-group" style="grid-column:1/-1"><label>История невесты</label><textarea name="brideBio" id="brideBio"></textarea></div>
+</div>
+<h3 style="margin:30px 0 15px">Информация о свадьбе</h3>
+<div class="settings-grid">
+<div class="form-group"><label>Дата</label><input type="date" name="weddingDate" id="weddingDate"></div>
+<div class="form-group"><label>Время</label><input type="time" name="weddingTime" id="weddingTime"></div>
+<div class="form-group" style="grid-column:1/-1"><label>Место</label><input type="text" name="weddingLocation" id="weddingLocation"></div>
+<div class="form-group" style="grid-column:1/-1"><label>Описание</label><textarea name="weddingDescription" id="weddingDescription"></textarea></div>
+</div>
+<h3 style="margin:30px 0 15px">Дизайн</h3>
+<div class="settings-grid">
+<div class="form-group"><label>Цвет фона</label><input type="color" name="backgroundColor" id="backgroundColor" value="#f8f1e8"></div>
+<div class="form-group" style="grid-column:1/-1">
+<label>Фоновое изображение</label>
+<div class="upload-area" onclick="document.getElementById('backgroundImageFile').click()" style="padding:20px">
+<p>Нажмите для выбора фона</p>
+<input type="file" id="backgroundImageFile" accept="image/*" style="display:none" onchange="uploadBackgroundImage(this)">
+<p id="backgroundImageFileName" style="margin-top:10px;color:var(--primary);font-weight:500"></p></div>
+<div class="invitation-preview" id="backgroundImagePreviewContainer" style="display:none">
+<p style="margin:10px 0 5px;font-size:.9rem;color:#666">Текущий фон:</p><img id="backgroundImagePreview" src="" alt="Фон"></div>
+<button type="button" class="btn btn-secondary btn-small" style="margin-top:10px;width:auto" onclick="clearBackgroundImage()">Убрать фон</button>
+</div></div>
+<h3 style="margin:30px 0 15px">Фото</h3>
+<div class="settings-grid">
+<div class="form-group" style="grid-column:1/-1">
+<label>Фото жениха</label>
+<div class="upload-area" onclick="document.getElementById('groomImageFile').click()" style="padding:20px">
+<p>Нажмите для выбора</p>
+<input type="file" id="groomImageFile" accept="image/*" style="display:none" onchange="uploadPersonImage(this,'groomImage')">
+<p id="groomImageFileName" style="margin-top:10px;color:var(--primary);font-weight:500"></p></div>
+<div class="invitation-preview" id="groomImagePreviewContainer" style="display:none">
+<p style="margin:10px 0 5px;font-size:.9rem;color:#666">Текущее:</p><img id="groomImagePreview" src="" alt="Жених"></div></div>
+<div class="form-group" style="grid-column:1/-1">
+<label>Фото невесты</label>
+<div class="upload-area" onclick="document.getElementById('brideImageFile').click()" style="padding:20px">
+<p>Нажмите для выбора</p>
+<input type="file" id="brideImageFile" accept="image/*" style="display:none" onchange="uploadPersonImage(this,'brideImage')">
+<p id="brideImageFileName" style="margin-top:10px;color:var(--primary);font-weight:500"></p></div>
+<div class="invitation-preview" id="brideImagePreviewContainer" style="display:none">
+<p style="margin:10px 0 5px;font-size:.9rem;color:#666">Текущее:</p><img id="brideImagePreview" src="" alt="Невеста"></div></div></div>
+<h3 style="margin:30px 0 15px">Фото приглашения</h3>
+<div class="form-group" style="grid-column:1/-1">
+<div class="upload-area" onclick="document.getElementById('invitationImageFile').click()" style="padding:20px">
+<p>Нажмите для выбора</p>
+<input type="file" id="invitationImageFile" accept="image/*" style="display:none" onchange="uploadInvitationImage(this)">
+<p id="invitationImageFileName" style="margin-top:10px;color:var(--primary);font-weight:500"></p></div>
+<div class="invitation-preview" id="invitationImagePreviewContainer" style="display:none">
+<p style="margin:10px 0 5px;font-size:.9rem;color:#666">Текущее:</p><img id="invitationImagePreview" src="" alt="Приглашение"></div></div>
+<input type="hidden" name="backgroundImage" id="backgroundImageHidden">
+<input type="hidden" name="groomImage" id="groomImageHidden">
+<input type="hidden" name="brideImage" id="brideImageHidden">
+<input type="hidden" name="invitationImage" id="invitationImageHidden">
+<h3 style="margin:30px 0 15px">Уведомления и восстановление пароля</h3>
+<div class="settings-grid">
+<div class="form-group" style="grid-column:1/-1"><label>Email для уведомлений и восстановления</label><input type="email" name="notificationEmail" id="notificationEmail"></div>
+<div class="form-group"><label>SMTP Host</label><input type="text" name="smtpHost" id="smtpHost" value="smtp.gmail.com"></div>
+<div class="form-group"><label>SMTP Port</label><input type="number" name="smtpPort" id="smtpPort" value="587"></div>
+<div class="form-group"><label>SMTP Пользователь</label><input type="text" name="smtpUser" id="smtpUser"></div>
+<div class="form-group"><label>SMTP Пароль</label><input type="password" name="smtpPassword" id="smtpPassword" placeholder="Пароль приложения"></div>
+</div></form></div></div>
+<div class="tab-content" id="tab-content-security">
+<div class="card"><h2>Смена пароля</h2><div id="securityMessage"></div>
+<form id="passwordForm" onsubmit="changePassword(event)">
+<div class="form-group"><label>Текущий пароль</label><input type="password" id="currentPassword" required></div>
+<div class="form-group"><label>Новый пароль</label><input type="password" id="newPassword" required minlength="6"></div>
+<div class="form-group"><label>Подтвердите</label><input type="password" id="confirmPassword" required minlength="6"></div>
+<button type="submit" class="btn">Сменить пароль</button></form></div></div>
+</div>
+<div class="save-bar" id="saveBar">
+<div class="save-bar-content">
+<button onclick="saveAllSettings()" class="btn" style="max-width:400px">Сохранить все настройки</button>
+<p style="margin-top:8px;color:#999;font-size:.85rem">Применяет все изменения к сайту</p>
+</div></div></div>
+<div class="pin-overlay" id="pinOverlay">
+<div class="pin-form"><h2>Введите PIN-код</h2>
+<p style="color:#666;margin-bottom:20px">Доступ к настройкам защищен</p>
+<div id="pinMessage"></div>
+<div class="pin-inputs">
+<input type="password" maxlength="1" class="pin-digit" data-index="0">
+<input type="password" maxlength="1" class="pin-digit" data-index="1">
+<input type="password" maxlength="1" class="pin-digit" data-index="2">
+<input type="password" maxlength="1" class="pin-digit" data-index="3">
+<input type="password" maxlength="1" class="pin-digit" data-index="4">
+<input type="password" maxlength="1" class="pin-digit" data-index="5">
+</div>
+<button onclick="submitPin()" class="btn">Подтвердить</button>
+<p style="margin-top:15px;color:#999;font-size:.85rem;cursor:pointer" onclick="closePin()">Отмена</p>
+</div></div>
+<script>
+let currentPinTarget=null;
+let resetToken=new URLSearchParams(window.location.search).get("reset");
+document.addEventListener("DOMContentLoaded",async function(){await checkAuth();if(window.adminAuthenticated){showAdminPanel();loadGuests()}else if(resetToken){await checkResetToken(resetToken)}initPinInputs()});
+function initPinInputs(){const inputs=document.querySelectorAll(".pin-digit");inputs.forEach((input,i)=>{input.addEventListener("input",function(){if(this.value&&i<inputs.length-1)inputs[i+1].focus()});input.addEventListener("keydown",function(e){if(e.key==="Backspace"&&!this.value&&i>0)inputs[i-1].focus()})})}
+function getPinCode(){return Array.from(document.querySelectorAll(".pin-digit")).map(i=>i.value).join("")}
+async function submitPin(){const pin=getPinCode();if(pin.length!==6){showMessage("pinMessage","Введите 6 цифр","error");return}try{const response=await fetch("/api/admin/pin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin})});const data=await response.json();if(data.success){closePin();if(currentPinTarget){showTab(currentPinTarget);if(currentPinTarget==="settings")loadSettings();if(currentPinTarget==="photos")loadPhotos();if(currentPinTarget==="videos")loadVideos()}}else{showMessage("pinMessage",data.error||"Неверный PIN","error");document.querySelectorAll(".pin-digit").forEach(i=>i.value="");document.querySelector(".pin-digit").focus()}}catch(error){showMessage("pinMessage","Ошибка","error")}}
+function closePin(){document.getElementById("pinOverlay").classList.remove("active");document.querySelectorAll(".pin-digit").forEach(i=>i.value="")}
+function requestPin(target){currentPinTarget=target;document.getElementById("pinOverlay").classList.add("active");setTimeout(()=>document.querySelector(".pin-digit").focus(),100)}
+async function checkAuth(){try{const response=await fetch("/api/admin/auth");const data=await response.json();window.adminAuthenticated=data.authenticated}catch(error){console.error("Ошибка проверки авторизации:",error)}}
+async function login(event){event.preventDefault();const username=document.getElementById("username").value;const password=document.getElementById("password").value;try{const response=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username,password})});const data=await response.json();if(data.success){window.adminAuthenticated=true;showAdminPanel();loadGuests()}else{alert(data.error||"Ошибка авторизации")}}catch(error){alert("Произошла ошибка")}}
+async function logout(){try{await fetch("/api/admin/logout",{method:"POST"});window.adminAuthenticated=false;window.location.reload()}catch(error){console.error("Ошибка выхода:",error)}}
+function showAdminPanel(){document.getElementById("authPage").style.display="none";document.getElementById("adminPanel").classList.add("active")}
+function showForgotForm(){document.getElementById("loginFormContainer").style.display="none";document.getElementById("forgotFormContainer").style.display="block";loadEmailHint()}
+function showLoginForm(){document.getElementById("forgotFormContainer").style.display="none";document.getElementById("resetFormContainer").style.display="none";document.getElementById("loginFormContainer").style.display="block"}
+async function loadEmailHint(){try{const settings=await fetch("/api/settings").then(r=>r.json());const email=settings.notificationEmail;if(email){const at=email.indexOf("@");const masked=email.substring(0,2)+"***"+email.substring(at-1,at+1)+"***"+email.substring(email.lastIndexOf("."));document.getElementById("maskedEmail").textContent=masked}}catch(e){}}
+async function forgotPassword(event){event.preventDefault();const email=document.getElementById("forgotEmail").value;try{const response=await fetch("/api/admin/forgot-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});const data=await response.json();if(data.success){showMessage("forgotMessage","Ссылка отправлена на email!","success");document.getElementById("forgotForm").reset()}else{showMessage("forgotMessage",data.error||"Ошибка","error")}}catch(error){showMessage("forgotMessage","Ошибка отправки","error")}}
+async function checkResetToken(token){try{const response=await fetch("/api/admin/reset-token?token="+token);const data=await response.json();if(data.valid){document.getElementById("loginFormContainer").style.display="none";document.getElementById("forgotFormContainer").style.display="none";document.getElementById("resetFormContainer").style.display="block"}else{alert("Ссылка недействительна или истекла");window.location.href="/admin.html"}}catch(error){alert("Ошибка проверки токена")}}
+async function resetPassword(event){event.preventDefault();const newPassword=document.getElementById("resetNewPassword").value;const confirmPassword=document.getElementById("resetConfirmPassword").value;if(newPassword!==confirmPassword){showMessage("resetMessage","Пароли не совпадают","error");return}try{const response=await fetch("/api/admin/reset-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:resetToken,newPassword})});const data=await response.json();if(data.success){showMessage("resetMessage","Пароль изменен! Переходим к входу...","success");setTimeout(()=>window.location.href="/admin.html",2000)}else{showMessage("resetMessage",data.error||"Ошибка","error")}}catch(error){showMessage("resetMessage","Ошибка","error")}}
+function showTab(tabName){document.querySelectorAll(".tab-content").forEach(tab=>tab.classList.remove("active"));document.querySelectorAll(".admin-nav button").forEach(btn=>{if(!btn.classList.contains("btn-secondary"))btn.classList.remove("active")});document.getElementById("tab-content-"+tabName).classList.add("active");const tabBtn=document.getElementById("tab-"+tabName)||document.getElementById("tab-"+tabName+"-btn");if(tabBtn)tabBtn.classList.add("active");const saveBar=document.getElementById("saveBar");if(saveBar){if(tabName==="settings")saveBar.classList.add("active");else saveBar.classList.remove("active")}if(tabName==="photos")loadPhotos();if(tabName==="videos")loadVideos();if(tabName==="guests")loadGuests()}
+async function loadGuests(){try{const response=await fetch("/api/rsvp");const guests=await response.json();const tbody=document.getElementById("guestsTable");let yesCount=0,noCount=0;if(guests.length===0){tbody.innerHTML='<tr><td colspan="5" class="message">Нет подтверждений</td></tr>';document.getElementById("guestCountYes").textContent="0";document.getElementById("guestCountNo").textContent="0";return}guests.forEach(g=>{if(g.confirmed)yesCount++;else noCount++});document.getElementById("guestCountYes").textContent=yesCount;document.getElementById("guestCountNo").textContent=noCount;tbody.innerHTML=guests.map(g=>"<tr><td>"+g.firstName+"</td><td>"+g.lastName+"</td><td><span class=\"status-badge "+(g.confirmed?"status-yes":"status-no")+"\">"+(g.confirmed?"Придет":"Не придет")+"</span></td><td>"+(g.comment?"<span class=\"guest-comment\">"+g.comment+"</span>":"-")+"</td><td>"+new Date(g.createdAt).toLocaleString("ru-RU")+"</td></tr>").join("")}catch(error){console.error("Ошибка загрузки гостей:",error)}}
+async function loadPhotos(){try{const[photosRes,settingsRes]=await Promise.all([fetch("/api/photos"),fetch("/api/settings")]);const photos=await photosRes.json(),settings=await settingsRes.json();const gallery=document.getElementById("photoGallery");const excludedPaths=[settings.invitationImage,settings.groomImage,settings.brideImage,settings.backgroundImage].filter(Boolean);const galleryPhotos=photos.filter(p=>!excludedPaths.includes(p.path));if(galleryPhotos.length===0){gallery.innerHTML='<div class="message">Нет фото</div>';return}gallery.innerHTML=galleryPhotos.map(photo=>"<div class=\"gallery-item\"><img src=\""+photo.path+"\" alt=\""+photo.originalName+"\"><button class=\"delete-btn\" onclick=\"deletePhoto("+photo.id+")\">x</button></div>").join("")}catch(error){console.error("Ошибка загрузки фото:",error)}}
+function showPhotoFileNames(input){const fileNames=Array.from(input.files).map(f=>f.name).join(", ");document.getElementById("photoFileNames").textContent=fileNames}
+async function uploadPhotos(event){event.preventDefault();const fileInput=document.getElementById("photoFile");const description=document.getElementById("photoDescription").value;const files=Array.from(fileInput.files);if(files.length===0){showMessage("photoMessage","Выберите фото","error");return}let uploaded=0,errors=0;for(const file of files){const formData=new FormData();formData.append("photo",file);formData.append("description",description);try{const response=await fetch("/api/upload/photo",{method:"POST",body:formData});const data=await response.json();if(data.success)uploaded++;else errors++}catch(error){errors++}}if(uploaded>0){showMessage("photoMessage","Загружено: "+uploaded+(errors>0?" (ошибок: "+errors+")":""),"success");document.getElementById("photoUploadForm").reset();document.getElementById("photoFileNames").textContent="";loadPhotos()}else{showMessage("photoMessage","Ошибка загрузки","error")}}
+async function deletePhoto(id){if(!confirm("Удалить?"))return;try{await fetch("/api/photos/"+id,{method:"DELETE"});loadPhotos()}catch(e){}}
+async function loadVideos(){try{const response=await fetch("/api/videos");const videos=await response.json();const gallery=document.getElementById("videoGallery");if(videos.length===0){gallery.innerHTML='<div class="message">Нет видео</div>';return}gallery.innerHTML=videos.map(video=>{if(video.type==="embed"){return"<div class=\"gallery-item\"><div class=\"video-embed-container\">"+video.embedCode+"</div><button class=\"delete-btn\" onclick=\"deleteVideo("+video.id+")\">x</button></div>"}return"<div class=\"gallery-item\"><video src=\""+video.path+"\" controls></video><button class=\"delete-btn\" onclick=\"deleteVideo("+video.id+")\">x</button></div>"}).join("")}catch(error){console.error("Ошибка загрузки видео:",error)}}
+async function uploadVideo(event){event.preventDefault();const formData=new FormData();formData.append("video",document.getElementById("videoFile").files[0]);formData.append("description",document.getElementById("videoDescription").value);try{const response=await fetch("/api/upload/video",{method:"POST",body:formData});const data=await response.json();if(data.success){showMessage("videoFileMessage","Видео загружено!","success");document.getElementById("videoUploadForm").reset();document.getElementById("videoFileName").textContent="";loadVideos()}else{showMessage("videoFileMessage",data.error||"Ошибка","error")}}catch(error){showMessage("videoFileMessage","Ошибка","error")}}
+async function addEmbedVideo(event){event.preventDefault();const embedCode=document.getElementById("embedCode").value;const description=document.getElementById("embedDescription").value;try{const response=await fetch("/api/videos/embed",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({embedCode,description})});const data=await response.json();if(data.success){showMessage("videoEmbedMessage","Видео добавлено!","success");document.getElementById("videoEmbedForm").reset();loadVideos()}else{showMessage("videoEmbedMessage",data.error||"Ошибка","error")}}catch(error){showMessage("videoEmbedMessage","Ошибка","error")}}
+async function deleteVideo(id){if(!confirm("Удалить?"))return;try{await fetch("/api/videos/"+id,{method:"DELETE"});loadVideos()}catch(e){}}
+async function loadSettings(){try{const response=await fetch("/api/settings");const settings=await response.json();["groomName","brideName","groomBio","brideBio","weddingDate","weddingTime","weddingLocation","weddingDescription","notificationEmail","smtpHost","smtpPort","smtpUser","smtpPassword"].forEach(key=>{const el=document.getElementById(key);if(el)el.value=settings[key]||""});document.getElementById("backgroundColor").value=settings.backgroundColor||"#f8f1e8";const setPreview=(key,cId,iId,hId)=>{const c=document.getElementById(cId),i=document.getElementById(iId);if(settings[key]){i.src=settings[key];c.style.display="block";document.getElementById(hId).value=settings[key]}else{c.style.display="none";document.getElementById(hId).value=""}};setPreview("backgroundImage","backgroundImagePreviewContainer","backgroundImagePreview","backgroundImageHidden");setPreview("invitationImage","invitationImagePreviewContainer","invitationImagePreview","invitationImageHidden");setPreview("groomImage","groomImagePreviewContainer","groomImagePreview","groomImageHidden");setPreview("brideImage","brideImagePreviewContainer","brideImagePreview","brideImageHidden")}catch(error){console.error("Ошибка загрузки настроек:",error)}}
+async function saveAllSettings(){const formData=new FormData(document.getElementById("settingsForm"));const settings={};formData.forEach((value,key)=>{settings[key]=value});try{const response=await fetch("/api/settings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(settings)});const data=await response.json();if(data.success){showMessage("settingsMessage","Все настройки сохранены!","success")}else{showMessage("settingsMessage",data.error||"Ошибка","error")}}catch(error){showMessage("settingsMessage","Ошибка","error")}}
+async function saveSettings(event){event.preventDefault();await saveAllSettings()}
+async function uploadInvitationImage(input){const file=input.files[0];if(!file)return;if(file.size>5*1024*1024){alert("Макс 5MB");return}const formData=new FormData();formData.append("photo",file);formData.append("description","Приглашение");try{const response=await fetch("/api/upload/photo",{method:"POST",body:formData});const data=await response.json();if(data.success){document.getElementById("invitationImagePreview").src=data.photo.path;document.getElementById("invitationImagePreviewContainer").style.display="block";document.getElementById("invitationImageHidden").value=data.photo.path;showMessage("settingsMessage","Загружено! Нажмите Сохранить все настройки","success");input.value=""}}catch(error){}}
+async function uploadPersonImage(input,settingKey){const file=input.files[0];if(!file)return;if(file.size>5*1024*1024){alert("Макс 5MB");return}const formData=new FormData();formData.append("photo",file);formData.append("description",settingKey==="groomImage"?"Жених":"Невеста");try{const response=await fetch("/api/upload/photo",{method:"POST",body:formData});const data=await response.json();if(data.success){document.getElementById(settingKey+"Preview").src=data.photo.path;document.getElementById(settingKey+"PreviewContainer").style.display="block";document.getElementById(settingKey+"Hidden").value=data.photo.path;showMessage("settingsMessage","Загружено! Нажмите Сохранить все настройки","success");input.value=""}}catch(error){}}
+async function uploadBackgroundImage(input){const file=input.files[0];if(!file)return;if(file.size>5*1024*1024){alert("Макс 5MB");return}const formData=new FormData();formData.append("photo",file);formData.append("description","Фон");try{const response=await fetch("/api/upload/photo",{method:"POST",body:formData});const data=await response.json();if(data.success){document.getElementById("backgroundImagePreview").src=data.photo.path;document.getElementById("backgroundImagePreviewContainer").style.display="block";document.getElementById("backgroundImageHidden").value=data.photo.path;showMessage("settingsMessage","Загружено! Нажмите Сохранить все настройки","success");input.value=""}}catch(error){}}
+function clearBackgroundImage(){if(!confirm("Убрать фон?"))return;document.getElementById("backgroundImagePreviewContainer").style.display="none";document.getElementById("backgroundImagePreview").src="";document.getElementById("backgroundImageHidden").value="";showMessage("settingsMessage","Фон убран! Нажмите Сохранить все настройки","success")}
+async function changePassword(event){event.preventDefault();const currentPassword=document.getElementById("currentPassword").value;const newPassword=document.getElementById("newPassword").value;const confirmPassword=document.getElementById("confirmPassword").value;if(newPassword!==confirmPassword){showMessage("securityMessage","Пароли не совпадают","error");return}try{const response=await fetch("/api/admin/password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({currentPassword,newPassword})});const data=await response.json();if(data.success){showMessage("securityMessage","Пароль изменен!","success");document.getElementById("passwordForm").reset()}else{showMessage("securityMessage",data.error||"Ошибка","error")}}catch(error){showMessage("securityMessage","Ошибка","error")}}
+function showMessage(elementId,message,type){const element=document.getElementById(elementId);if(!element)return;element.innerHTML="<div class=\"alert alert-"+type+"\">"+message+"</div>";setTimeout(()=>{element.innerHTML=""},5000)}
+</script></body></html>

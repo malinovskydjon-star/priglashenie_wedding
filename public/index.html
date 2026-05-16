@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Свадьба Ивана и Анны</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Главный экран -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1 class="hero-title">Иван & Анна</h1>
+      <p class="hero-date" id="weddingDate"></p>
+      <p class="hero-subtitle">Приглашаем вас на нашу свадьбу</p>
+    </div>
+  </section>
+
+  <!-- О женихе -->
+  <section class="about" id="groom">
+    <div class="container">
+      <h2 class="section-title">О женихе</h2>
+      <div class="about-content">
+        <div class="about-photo" id="groomPhotoContainer" style="display: none;">
+          <img id="groomPhoto" src="" alt="Фото жениха">
+        </div>
+        <div class="about-text">
+          <h3 class="person-name" id="groomName"></h3>
+          <p class="person-bio" id="groomBio"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О невесте -->
+  <section class="about about-alt" id="bride">
+    <div class="container">
+      <h2 class="section-title">О невесте</h2>
+      <div class="about-content">
+        <div class="about-photo" id="bridePhotoContainer" style="display: none;">
+          <img id="bridePhoto" src="" alt="Фото невесты">
+        </div>
+        <div class="about-text">
+          <h3 class="person-name" id="brideName"></h3>
+          <p class="person-bio" id="brideBio"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Галерея -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <h2 class="section-title">Наши моменты</h2>
+      <div class="gallery-grid" id="photoGallery">
+        <!-- Фото будут загружены через JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Видео -->
+  <section class="videos" id="videos">
+    <div class="container">
+      <h2 class="section-title">Наши видео</h2>
+      <div class="videos-grid" id="videoGallery">
+        <!-- Видео будут загружены через JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Приглашение -->
+  <section class="invitation" id="invitation">
+    <div class="container">
+      <h2 class="section-title">Приглашение</h2>
+      <div class="invitation-content">
+        <p class="invitation-text" id="weddingDescription"></p>
+        
+        <!-- Фото приглашения -->
+        <div class="invitation-image" id="invitationImageContainer" style="display: none;">
+          <img id="invitationImage" src="" alt="Приглашение на свадьбу">
+        </div>
+        
+        <div class="invitation-details">
+          <div class="detail-item">
+            <span class="detail-icon">📅</span>
+            <div>
+              <h4>Дата</h4>
+              <p id="invitationDate"></p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon">🕐</span>
+            <div>
+              <h4>Время</h4>
+              <p id="invitationTime"></p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon">📍</span>
+            <div>
+              <h4>Место</h4>
+              <p id="invitationLocation"></p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="rsvp-buttons">
+          <button class="rsvp-button rsvp-yes" onclick="openModal('yes')">Принять приглашение</button>
+          <button class="rsvp-button rsvp-no" onclick="openModal('no')">Не смогу прийти</button>
+        </div>
+        
+        <!-- Яндекс Карта -->
+        <div class="map-container">
+          <div id="yandex-map"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Модальное окно RSVP -->
+  <div class="modal" id="rsvpModal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">Подтвердите присутствие</h2>
+      <p class="modal-subtitle" id="modalSubtitle">Пожалуйста, представьтесь</p>
+      
+      <form id="rsvpForm" onsubmit="submitRSVP(event)">
+        <div class="form-group">
+          <label for="firstName">Имя *</label>
+          <input type="text" id="firstName" name="firstName" required placeholder="Ваше имя">
+        </div>
+        
+        <div class="form-group">
+          <label for="lastName">Фамилия *</label>
+          <input type="text" id="lastName" name="lastName" required placeholder="Ваша фамилия">
+        </div>
+        
+        <div class="form-group">
+          <label for="rsvpComment">Комментарий</label>
+          <textarea id="rsvpComment" name="comment" rows="3" placeholder="Например: аллергия на орехи, приду с семьей и т.д."></textarea>
+        </div>
+        
+        <button type="submit" class="submit-button" id="submitBtn">Подтвердить</button>
+      </form>
+      
+      <div class="success-message" id="successMessage" style="display: none;">
+        <h3 id="successTitle">Спасибо! 🎉</h3>
+        <p id="successText">Вы успешно подтвердили своё присутствие на нашей свадьбе!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <p>С любовью, Иван & Анна &copy; <span id="currentYear"></span></p>
+  </footer>
+
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=your-api-key&lang=ru_RU" type="text/javascript"></script>
+  <script src="main.js"></script>
+</body>
+</html>
